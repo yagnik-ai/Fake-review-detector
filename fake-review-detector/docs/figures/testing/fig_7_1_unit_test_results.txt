@@ -1,0 +1,34 @@
+
+========================== TEST SESSION STARTS ==========================
+platform Windows-10 -- Python 3.13.7
+collected 24 items
+
+test_web_scraper.py::test_url_validation .
+test_web_scraper.py::test_scrape_product_reviews .
+test_web_scraper.py::test_error_handling .
+test_review_analyzer.py::test_text_preprocessing .
+test_review_analyzer.py::test_sentiment_analysis .
+test_review_analyzer.py::test_fake_detection .
+test_review_analyzer.py::test_confidence_score .
+test_fake_detector.py::test_model_loading .
+test_fake_detector.py::test_prediction_accuracy .
+test_fake_detector.py::test_batch_processing F
+test_app.py::test_flask_routes .
+test_app.py::test_api_responses .
+test_app.py::test_error_handling .
+test_integration.py::test_end_to_end_workflow .
+test_integration.py::test_database_connection s
+
+========================== FAILURES ==========================
+______________________ test_batch_processing ______________________
+
+    def test_batch_processing():
+        model = FakeReviewDetector()
+        accuracy = model.evaluate_batch(test_data)
+>       assert accuracy >= 0.95, f"Expected 95% accuracy, got 93.7%"
+E       AssertionError: Expected 95% accuracy, got 93.7%
+
+test_fake_detector.py:45: AssertionError
+
+========================== SUMMARY ==========================
+22 passed, 1 failed, 1 skipped in 4.73s

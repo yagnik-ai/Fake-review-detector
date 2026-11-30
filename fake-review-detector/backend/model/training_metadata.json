@@ -1,0 +1,23 @@
+{
+  "training_date": "2026-09-10T15:57:58.228141",
+  "dataset": "dataset/data/fake_genuine_reviews.csv",
+  "dataset_size": 28530,
+  "train_size": 22824,
+  "test_size": 5706,
+  "label_meaning": {
+    "0": "Genuine",
+    "1": "Fake"
+  },
+  "best_model": "logistic_regression_c1",
+  "best_vectorizer": "tfidf_optimized",
+  "model_performance": {
+    "accuracy": 0.7259025587101297,
+    "precision": 0.7259157681307076,
+    "recall": 0.7259025587101297,
+    "f1_score": 0.7258769610417836,
+    "auc_score": 0.8058696539990327,
+    "cv_mean": 0.7265486669867185,
+    "cv_std": 0.0036884454211772457
+  },
+  "purpose": "Fake versus Genuine review classification"
+}

@@ -1,0 +1,51 @@
+{
+  "version": 2,
+<<<<<<< HEAD
+  "name": "fake-review-detector",
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python",
+      "config": {
+        "maxLambdaSize": "15mb"
+      }
+=======
+  "builds": [
+    {
+      "src": "backend/app.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "frontend/static/**",
+      "use": "@vercel/static"
+>>>>>>> 914477a (Add Vercel deployment configuration and production-ready setup)
+    }
+  ],
+  "routes": [
+    {
+<<<<<<< HEAD
+      "src": "/(.*)",
+      "dest": "api/index.py"
+    }
+  ],
+  "env": {
+    "FLASK_ENV": "production",
+    "USE_LIGHTWEIGHT_MODEL": "true"
+  },
+  "regions": ["iad1"]
+}
+=======
+      "src": "/static/(.*)",
+      "dest": "frontend/static/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "backend/app.py"
+    }
+  ],
+  "env": {
+    "FLASK_APP": "backend/app.py",
+    "FLASK_ENV": "production"
+  }
+}
+>>>>>>> 914477a (Add Vercel deployment configuration and production-ready setup)

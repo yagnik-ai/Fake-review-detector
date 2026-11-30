@@ -1,0 +1,6 @@
+{
+  "name": "Fake Review Detector",
+  "description": "An AI-powered tool to identify suspicious and fake E-commerce reviews using linguistic patterns and sentiment analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

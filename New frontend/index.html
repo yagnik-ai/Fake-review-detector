@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Verifai AI Review Intelligence and Trust Analyzer">
+    <title>Verifai | AI Review Intelligence</title>
+
+    <!-- Flask serves these files from /static explicitly. -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}?v=20260909">
+</head>
+
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo" aria-label="Verifai logo">V</div>
+            <div class="brand-text">
+                <h2>Verifai</h2>
+                <span>AI Review Intelligence</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <button class="nav-item active" data-section="analyze">
+                <span class="nav-icon">⌕</span><span>Analyze</span>
+            </button>
+            <button class="nav-item" data-section="insights">
+                <span class="nav-icon">▦</span><span>Insights</span>
+            </button>
+            <button class="nav-item" data-section="history">
+                <span class="nav-icon">◷</span><span>History</span>
+            </button>
+            <button class="nav-item" data-section="about">
+                <span class="nav-icon">i</span><span>About</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>System Ready</strong>
+                    <small>Analysis engine online</small>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <span>Minor Project</span>
+                <span>v1.0</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <p class="eyebrow">REVIEW INTELLIGENCE</p>
+                <h1 id="page-title">Analyze Reviews</h1>
+                <p id="page-description">
+                    Detect suspicious review patterns and understand customer feedback.
+                </p>
+            </div>
+            <div class="header-badge">
+                <span class="status-dot"></span>
+                AI Engine Active
+            </div>
+        </header>
+
+        <!-- ANALYZE -->
+        <section id="analyze-section" class="page-section active-section">
+            <div class="method-tabs">
+                <button class="method-tab active" data-method="single">
+                    <span class="method-icon">▤</span>
+                    <span><strong>Single Review</strong><small>Analyze one review</small></span>
+                </button>
+                <button class="method-tab" data-method="batch">
+                    <span class="method-icon">▥</span>
+                    <span><strong>Batch Reviews</strong><small>Analyze multiple reviews</small></span>
+                </button>
+            </div>
+
+            <div id="single-method" class="method-panel active-panel">
+                <div class="input-card">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Review Analysis</h2>
+                            <p>Evaluate authenticity indicators, sentiment and suspicious writing patterns.</p>
+                        </div>
+                        <span class="input-label">SINGLE REVIEW</span>
+                    </div>
+
+                    <label for="review-text">Customer Review</label>
+                    <textarea id="review-text" rows="8"
+                        placeholder="Example: The product quality is excellent and delivery was very fast..."></textarea>
+
+                    <div class="input-footer">
+                        <span id="character-count">0 characters</span>
+                        <button id="analyze-single-btn" class="primary-btn">
+                            <span>Analyze Review</span><span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="examples-section">
+                    <div class="section-title">
+                        <h3>Try an Example</h3><span>Quick samples</span>
+                    </div>
+                    <div class="example-grid">
+                        <button class="example-card"
+                            data-example="The product quality is excellent. It arrived on time and works exactly as expected.">
+                            <span class="example-tag positive">Positive</span>
+                            <p>The product quality is excellent. It arrived on time and works exactly as expected.</p>
+                        </button>
+                        <button class="example-card"
+                            data-example="BEST PRODUCT EVER!!! BUY THIS NOW!!! 100% AMAZING!!! MUST BUY!!!">
+                            <span class="example-tag suspicious">Suspicious</span>
+                            <p>BEST PRODUCT EVER!!! BUY THIS NOW!!! 100% AMAZING!!! MUST BUY!!!</p>
+                        </button>
+                        <button class="example-card"
+                            data-example="The delivery was late and the packaging was damaged, although the product itself works fine.">
+                            <span class="example-tag negative">Negative</span>
+                            <p>The delivery was late and the packaging was damaged, although the product itself works fine.</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="batch-method" class="method-panel">
+                <div class="input-card">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Batch Review Analysis</h2>
+                            <p>Paste multiple reviews, one review per line, to compare overall patterns.</p>
+                        </div>
+                        <span class="input-label">BATCH</span>
+                    </div>
+
+                    <label for="batch-reviews">Customer Reviews</label>
+                    <textarea id="batch-reviews" rows="12"
+                        placeholder="Review 1&#10;Review 2&#10;Review 3"></textarea>
+
+                    <div class="input-footer">
+                        <span id="batch-count">0 reviews</span>
+                        <button id="analyze-batch-btn" class="primary-btn">
+                            <span>Analyze Reviews</span><span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error-box" class="error-box" role="alert" hidden></div>
+
+            <!-- RESULTS -->
+            <section id="results-section" class="results-section" hidden>
+                <div class="results-header">
+                    <div>
+                        <p class="eyebrow">ANALYSIS RESULT</p>
+                        <h2 id="results-title">Review Result</h2>
+                    </div>
+                    <button id="new-analysis-btn" class="secondary-btn">New Analysis</button>
+                </div>
+
+                <div id="single-result" class="result-card" hidden>
+                    <div class="result-summary-grid">
+                        <div class="metric-card">
+                            <span>Authenticity</span>
+                            <strong id="result-authenticity">-</strong>
+                            <small id="result-auth-confidence">-</small>
+                        </div>
+                        <div class="metric-card">
+                            <span>Sentiment</span>
+                            <strong id="result-sentiment">-</strong>
+                            <small id="result-sentiment-confidence">-</small>
+                        </div>
+                        <div class="metric-card">
+                            <span>Suspiciousness</span>
+                            <strong id="result-suspiciousness">-</strong>
+                            <small>Pattern indicator</small>
+                        </div>
+                    </div>
+
+                    <div class="result-grid">
+                        <div class="result-panel">
+                            <h3>Recommendation</h3>
+                            <p id="result-recommendation">-</p>
+                            <span id="result-risk" class="risk-badge">-</span>
+                        </div>
+                        <div class="result-panel">
+                            <h3>Why this result?</h3>
+                            <ul id="result-explanation"><li>No explanation available.</li></ul>
+                        </div>
+                    </div>
+
+                    <div class="review-preview">
+                        <h3>Analyzed Review</h3>
+                        <p id="result-review-text"></p>
+                    </div>
+                </div>
+
+                <div id="batch-result" class="result-card" hidden>
+                    <div class="result-summary-grid">
+                        <div class="metric-card"><span>Total Reviews</span><strong id="batch-total">0</strong><small>Submitted</small></div>
+                        <div class="metric-card"><span>Genuine</span><strong id="batch-genuine">0</strong><small id="batch-genuine-pct">0%</small></div>
+                        <div class="metric-card"><span>Suspicious</span><strong id="batch-fake">0</strong><small id="batch-fake-pct">0%</small></div>
+                    </div>
+
+                    <div class="result-panel">
+                        <h3>Sentiment Distribution</h3>
+                        <div class="distribution">
+                            <div><span>Positive</span><strong id="batch-positive">0</strong></div>
+                            <div><span>Negative</span><strong id="batch-negative">0</strong></div>
+                            <div><span>Neutral</span><strong id="batch-neutral">0</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="batch-list" id="batch-list"></div>
+                </div>
+            </section>
+        </section>
+
+        <!-- INSIGHTS -->
+        <section id="insights-section" class="page-section">
+            <div class="section-heading">
+                <p class="eyebrow">REVIEW INTELLIGENCE</p>
+                <h2>Insights</h2>
+                <p>Verifai combines multiple review signals instead of relying on one signal alone.</p>
+            </div>
+            <div class="why-grid">
+                <article class="info-card"><span class="card-number">01</span><h3>Authenticity Indicators</h3><p>Highlights patterns that may indicate suspicious review behavior.</p></article>
+                <article class="info-card"><span class="card-number">02</span><h3>Sentiment Analysis</h3><p>Identifies whether the review expresses a positive, negative or neutral opinion.</p></article>
+                <article class="info-card"><span class="card-number">03</span><h3>Review Patterns</h3><p>Helps users understand repeated or unusual patterns across multiple reviews.</p></article>
+            </div>
+            <div class="insight-note">
+                <strong>Important:</strong> Authenticity and trust indicators are signals, not absolute proof that a review is fake or genuine.
+            </div>
+        </section>
+
+        <!-- HISTORY -->
+        <section id="history-section" class="page-section">
+            <div class="section-heading">
+                <p class="eyebrow">ACTIVITY</p>
+                <h2>Analysis History</h2>
+                <p>Your recent review analyses are stored locally in this browser.</p>
+            </div>
+            <div id="history-list" class="history-list"></div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about-section" class="page-section">
+            <div class="about-card">
+                <p class="eyebrow">ABOUT VERIFAI</p>
+                <h2>AI Review Intelligence &amp; Trust Analyzer</h2>
+                <p>
+                    Verifai is an academic project designed to analyze online customer reviews
+                    using machine learning and natural language processing techniques.
+                </p>
+                <div class="about-points">
+                    <div><strong>01</strong><span>Authenticity indicators</span></div>
+                    <div><strong>02</strong><span>Sentiment analysis</span></div>
+                    <div><strong>03</strong><span>Suspicious pattern detection</span></div>
+                    <div><strong>04</strong><span>Review intelligence</span></div>
+                </div>
+                <div class="disclaimer">
+                    <strong>Important:</strong> Verifai provides indicative analysis based on available signals.
+                    Results should not be treated as absolute proof.
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div id="toast" class="toast" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='main.js') }}?v=20260909" defer></script>
+</body>
+</html>

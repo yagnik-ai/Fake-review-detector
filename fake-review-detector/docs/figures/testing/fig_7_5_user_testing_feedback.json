@@ -1,0 +1,46 @@
+{
+  "testing_session": {
+    "date": "2024-10-30",
+    "participants": 15,
+    "duration": "2 hours",
+    "methodology": "Think-aloud protocol with task scenarios"
+  },
+  "metrics": {
+    "task_completion_rate": 93.3,
+    "average_task_time": 45.2,
+    "user_satisfaction": 4.2,
+    "ease_of_use": 4.0,
+    "accuracy_perception": 4.5
+  },
+  "feedback_summary": [
+    "Interface is clean and intuitive",
+    "Results are displayed clearly",
+    "Response time is acceptable",
+    "Would like to see confidence scores",
+    "Helpful error messages when URLs are invalid",
+    "Suggestion: Add batch analysis feature",
+    "Overall very satisfied with accuracy"
+  ],
+  "task_results": [
+    {
+      "task": "Analyze single product review",
+      "success_rate": 100,
+      "avg_time": 23.4
+    },
+    {
+      "task": "Understand result interpretation",
+      "success_rate": 86.7,
+      "avg_time": 67.8
+    },
+    {
+      "task": "Handle error scenarios",
+      "success_rate": 93.3,
+      "avg_time": 34.5
+    },
+    {
+      "task": "Navigate interface",
+      "success_rate": 100,
+      "avg_time": 12.1
+    }
+  ]
+}

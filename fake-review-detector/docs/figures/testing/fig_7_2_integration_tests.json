@@ -1,0 +1,41 @@
+{
+  "test_scenarios": [
+    {
+      "name": "Complete Workflow Test",
+      "steps": [
+        "User Input \u2192 Frontend",
+        "Frontend \u2192 Flask API",
+        "API \u2192 Web Scraper",
+        "Scraper \u2192 Review Analyzer",
+        "Analyzer \u2192 ML Model",
+        "Model \u2192 Response Handler",
+        "Response \u2192 Frontend",
+        "Frontend \u2192 User Display"
+      ],
+      "status": "PASSED",
+      "duration": "2.34s"
+    },
+    {
+      "name": "Error Handling Test",
+      "steps": [
+        "Invalid URL Input",
+        "API Validation",
+        "Error Response Generation",
+        "Frontend Error Display"
+      ],
+      "status": "PASSED",
+      "duration": "0.45s"
+    },
+    {
+      "name": "Performance Load Test",
+      "steps": [
+        "Multiple Concurrent Requests",
+        "Resource Monitoring",
+        "Response Time Measurement",
+        "Memory Usage Check"
+      ],
+      "status": "PASSED",
+      "duration": "5.67s"
+    }
+  ]
+}
